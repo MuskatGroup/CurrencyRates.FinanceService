@@ -1,0 +1,35 @@
+---
+description: FinanceService — курсы валют по favorites пользователя
+alwaysApply: true
+---
+
+# FinanceService
+
+## Функционал (ТЗ)
+
+- Получить курсы валют для текущего пользователя (только favorites)
+- Требует JWT — userId из claim `sub`
+
+## Clean Architecture + CQRS
+
+```
+FinanceService.Domain/
+FinanceService.Application/    # GetUserRatesQuery + Handler
+FinanceService.Infrastructure/ # CurrencyRepository, FavoritesRepository
+FinanceService.Api/
+tests/FinanceService.UnitTests/
+```
+
+## Endpoints (пример)
+
+- `GET /api/finance/rates` — [Authorize] → [{ currencyId, name, rate }]
+
+## Логика
+
+- JOIN favorites + currency WHERE user_id = currentUser
+- Пустой favorites → пустой массив (не 404)
+- Не дублировать auth-логику — только валидация JWT
+
+## Unit-тесты
+
+- GetUserRatesQueryHandler: user с favorites, без favorites, несуществующие валюты
