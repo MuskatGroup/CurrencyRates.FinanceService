@@ -1,9 +1,9 @@
 <Solution>
   <Folder Name="/src/">
     <Project Path="src/CurrencyRates.FinanceService.Api/CurrencyRates.FinanceService.Api.csproj" />
-    <Project Path="src/CurrencyRates.FinanceService.Application/CurrencyRates.FinanceService.Application.csproj" Id="013b2166-292f-46f7-86f1-3203dad39e88" />
-    <Project Path="src/CurrencyRates.FinanceService.Domain/CurrencyRates.FinanceService.Domain.csproj" Id="8094733a-a3e2-4215-937a-2cac46dc4af8" />
-    <Project Path="src/CurrencyRates.FinanceService.Infrastructure/CurrencyRates.FinanceService.Infrastructure.csproj" Id="724d68a5-708e-4445-8902-e250f25105d1" />
+    <Project Path="src/CurrencyRates.FinanceService.Application/CurrencyRates.FinanceService.Application.csproj" />
+    <Project Path="src/CurrencyRates.FinanceService.Domain/CurrencyRates.FinanceService.Domain.csproj" />
+    <Project Path="src/CurrencyRates.FinanceService.Infrastructure/CurrencyRates.FinanceService.Infrastructure.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/CurrencyRates.FinanceService.UnitTests/CurrencyRates.FinanceService.UnitTests.csproj" />
