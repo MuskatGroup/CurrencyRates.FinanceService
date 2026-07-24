@@ -4,8 +4,15 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace CurrencyRates.FinanceService.Infrastructure.Persistence.Configurations;
 
+/// <summary>
+/// Конфигурация EF Core для сущности <see cref="Favorite"/> и таблицы <c>favorites</c>.
+/// </summary>
 public sealed class FavoriteConfiguration : IEntityTypeConfiguration<Favorite>
 {
+    /// <summary>
+    /// Задаёт составной ключ, внешние ключи и связи с пользователем и валютой.
+    /// </summary>
+    /// <param name="builder">Построитель конфигурации сущности.</param>
     public void Configure(EntityTypeBuilder<Favorite> builder)
     {
         builder.ToTable("favorites");

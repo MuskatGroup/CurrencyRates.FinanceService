@@ -1,5 +1,8 @@
 namespace CurrencyRates.FinanceService.Domain.Entities;
 
+/// <summary>
+/// Валюта с актуальным курсом к рублю.
+/// </summary>
 public sealed class Currency
 {
     public string Id { get; set; } = string.Empty;

@@ -5,8 +5,15 @@ using FluentValidation;
 
 namespace CurrencyRates.FinanceService.Api.Middleware;
 
+/// <summary>
+/// Перехватывает необработанные исключения и возвращает ответы в формате RFC 7807 Problem Details.
+/// </summary>
 public sealed class ExceptionHandlingMiddleware(RequestDelegate next, ILogger<ExceptionHandlingMiddleware> logger)
 {
+    /// <summary>
+    /// Выполняет следующий middleware и обрабатывает известные доменные и валидационные ошибки.
+    /// </summary>
+    /// <param name="context">Контекст текущего HTTP-запроса.</param>
     public async Task InvokeAsync(HttpContext context)
     {
         try

@@ -1,5 +1,6 @@
 using CurrencyRates.FinanceService.Application.Abstractions;
 using CurrencyRates.FinanceService.Application.Favorites.RemoveFavorite;
+using Microsoft.Extensions.Logging.Abstractions;
 using NSubstitute;
 
 namespace CurrencyRates.FinanceService.UnitTests.Favorites;
@@ -11,7 +12,9 @@ public sealed class RemoveFavoriteCommandHandlerTests
 
     public RemoveFavoriteCommandHandlerTests()
     {
-        _handler = new RemoveFavoriteCommandHandler(_favoritesRepository);
+        _handler = new RemoveFavoriteCommandHandler(
+            _favoritesRepository,
+            NullLogger<RemoveFavoriteCommandHandler>.Instance);
     }
 
     [Fact]

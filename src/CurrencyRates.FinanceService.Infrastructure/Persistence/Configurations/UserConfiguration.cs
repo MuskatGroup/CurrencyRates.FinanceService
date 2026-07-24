@@ -4,8 +4,15 @@ using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace CurrencyRates.FinanceService.Infrastructure.Persistence.Configurations;
 
+/// <summary>
+/// Конфигурация EF Core для сущности <see cref="User"/> и таблицы <c>user</c>.
+/// </summary>
 public sealed class UserConfiguration : IEntityTypeConfiguration<User>
 {
+    /// <summary>
+    /// Задаёт схему таблицы, ключи, индексы и ограничения столбцов.
+    /// </summary>
+    /// <param name="builder">Построитель конфигурации сущности.</param>
     public void Configure(EntityTypeBuilder<User> builder)
     {
         builder.ToTable("user");

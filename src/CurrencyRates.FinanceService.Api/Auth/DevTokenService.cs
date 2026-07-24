@@ -7,8 +7,17 @@ using Microsoft.IdentityModel.Tokens;
 
 namespace CurrencyRates.FinanceService.Api.Auth;
 
+/// <summary>
+/// Dev-only сервис выпуска JWT для локальной отладки без UserService.
+/// </summary>
 public sealed class DevTokenService(IOptions<JwtOptions> jwtOptions)
 {
+    /// <summary>
+    /// Создаёт JWT с claims указанного пользователя.
+    /// </summary>
+    /// <param name="userId">Идентификатор пользователя (claim <c>sub</c>).</param>
+    /// <param name="userName">Имя пользователя.</param>
+    /// <returns>Подписанная строка JWT.</returns>
     public string CreateToken(Guid userId, string userName)
     {
         var options = jwtOptions.Value;

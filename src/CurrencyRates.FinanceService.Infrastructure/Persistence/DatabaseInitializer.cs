@@ -2,28 +2,45 @@ using CurrencyRates.FinanceService.Domain.Entities;
 using CurrencyRates.FinanceService.Infrastructure.Options;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 
 namespace CurrencyRates.FinanceService.Infrastructure.Persistence;
 
+/// <summary>
+/// Инициализация runtime-данных FinanceService (seed). Схема БД — зона MigrationService.
+/// </summary>
 public static class DatabaseInitializer
 {
     // BCrypt hash for password "Demo123!" (cost 11).
     private const string SeedPasswordHash = "$2a$11$oOOWM3qRbpSQBlxZ3f08ped73S6wMe.BE3kZMX84PCcq5/NEle9E6";
 
+    /// <summary>
+    /// Выполняет опциональный seed демо-данных при старте приложения.
+    /// </summary>
+    /// <param name="serviceProvider">Корневой DI-контейнер приложения.</param>
+    /// <param name="cancellationToken">Токен отмены операции.</param>
     public static async Task InitializeAsync(IServiceProvider serviceProvider, CancellationToken cancellationToken = default)
     {
         await using var scope = serviceProvider.CreateAsyncScope();
         var dbContext = scope.ServiceProvider.GetRequiredService<FinanceDbContext>();
         var seedOptions = scope.ServiceProvider.GetRequiredService<IOptions<SeedOptions>>().Value;
+        var logger = scope.ServiceProvider.GetRequiredService<ILoggerFactory>().CreateLogger(nameof(DatabaseInitializer));
 
         // Schema is owned by CurrencyRates.MigrationService — do not call MigrateAsync here.
         if (!seedOptions.Enabled)
         {
+            logger.LogInformation("Seed skipped: Seed:Enabled=false");
             return;
         }
 
+        logger.LogInformation(
+            "Seed started. TestUserId={TestUserId} TestUserName={TestUserName}",
+            seedOptions.TestUserId,
+            seedOptions.TestUserName);
+
         await SeedAsync(dbContext, seedOptions, cancellationToken);
+        logger.LogInformation("Seed completed");
     }
 
     private static async Task SeedAsync(

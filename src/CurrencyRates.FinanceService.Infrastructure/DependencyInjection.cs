@@ -8,8 +8,17 @@ using Microsoft.Extensions.DependencyInjection;
 
 namespace CurrencyRates.FinanceService.Infrastructure;
 
+/// <summary>
+/// Регистрация сервисов слоя Infrastructure в DI-контейнере.
+/// </summary>
 public static class DependencyInjection
 {
+    /// <summary>
+    /// Подключает EF Core, репозитории и опции seed-данных.
+    /// </summary>
+    /// <param name="services">Коллекция сервисов приложения.</param>
+    /// <param name="configuration">Конфигурация приложения (строка подключения, Seed).</param>
+    /// <returns>Та же коллекция для цепочки вызовов.</returns>
     public static IServiceCollection AddInfrastructure(
         this IServiceCollection services,
         IConfiguration configuration)

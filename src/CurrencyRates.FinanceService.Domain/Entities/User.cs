@@ -1,5 +1,8 @@
 namespace CurrencyRates.FinanceService.Domain.Entities;
 
+/// <summary>
+/// Пользователь системы с коллекцией избранных валют.
+/// </summary>
 public sealed class User
 {
     public Guid Id { get; set; }

@@ -1,6 +1,7 @@
 using CurrencyRates.FinanceService.Application.Abstractions;
 using CurrencyRates.FinanceService.Application.Favorites.AddFavorite;
 using CurrencyRates.FinanceService.Domain.Exceptions;
+using Microsoft.Extensions.Logging.Abstractions;
 using NSubstitute;
 
 namespace CurrencyRates.FinanceService.UnitTests.Favorites;
@@ -12,7 +13,9 @@ public sealed class AddFavoriteCommandHandlerTests
 
     public AddFavoriteCommandHandlerTests()
     {
-        _handler = new AddFavoriteCommandHandler(_favoritesRepository);
+        _handler = new AddFavoriteCommandHandler(
+            _favoritesRepository,
+            NullLogger<AddFavoriteCommandHandler>.Instance);
     }
 
     [Fact]

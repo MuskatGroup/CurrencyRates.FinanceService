@@ -1,5 +1,6 @@
 using CurrencyRates.FinanceService.Application.Abstractions;
 using CurrencyRates.FinanceService.Application.Rates.GetUserRates;
+using Microsoft.Extensions.Logging.Abstractions;
 using NSubstitute;
 
 namespace CurrencyRates.FinanceService.UnitTests.Rates;
@@ -11,7 +12,9 @@ public sealed class GetUserRatesQueryHandlerTests
 
     public GetUserRatesQueryHandlerTests()
     {
-        _handler = new GetUserRatesQueryHandler(_ratesRepository);
+        _handler = new GetUserRatesQueryHandler(
+            _ratesRepository,
+            NullLogger<GetUserRatesQueryHandler>.Instance);
     }
 
     [Fact]

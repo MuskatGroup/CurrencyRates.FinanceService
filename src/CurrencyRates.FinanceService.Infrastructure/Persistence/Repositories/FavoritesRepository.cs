@@ -4,14 +4,19 @@ using Microsoft.EntityFrameworkCore;
 
 namespace CurrencyRates.FinanceService.Infrastructure.Persistence.Repositories;
 
+/// <summary>
+/// Реализация <see cref="IFavoritesRepository"/> на EF Core.
+/// </summary>
 public sealed class FavoritesRepository(FinanceDbContext dbContext) : IFavoritesRepository
 {
+    /// <inheritdoc />
     public Task<bool> CurrencyExistsAsync(string currencyId, CancellationToken cancellationToken = default)
     {
         return dbContext.Currencies.AsNoTracking()
             .AnyAsync(currency => currency.Id == currencyId, cancellationToken);
     }
 
+    /// <inheritdoc />
     public Task<bool> ExistsAsync(Guid userId, string currencyId, CancellationToken cancellationToken = default)
     {
         return dbContext.Favorites.AsNoTracking()
@@ -20,6 +25,7 @@ public sealed class FavoritesRepository(FinanceDbContext dbContext) : IFavorites
                 cancellationToken);
     }
 
+    /// <inheritdoc />
     public async Task AddAsync(Guid userId, string currencyId, CancellationToken cancellationToken = default)
     {
         dbContext.Favorites.Add(new Favorite
@@ -31,6 +37,7 @@ public sealed class FavoritesRepository(FinanceDbContext dbContext) : IFavorites
         await dbContext.SaveChangesAsync(cancellationToken).ConfigureAwait(false);
     }
 
+    /// <inheritdoc />
     public async Task RemoveAsync(Guid userId, string currencyId, CancellationToken cancellationToken = default)
     {
         var favorite = await dbContext.Favorites
